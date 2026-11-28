@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!--
+    SEO + lokalni SEO (Gradačac, stomatolog).
+    Stilovi: Tailwind CSS, izgrađen lokalno u ./styles.css (bez CDN-a i bez vanjskih skripti).
+    Preporučeni sigurnosni headeri pri objavi (postaviti na serveru/hostingu, NE kao meta tag):
+      Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
+        img-src 'self' data:; frame-src 'none'; form-action 'none';
+        base-uri 'self'; object-src 'none'
+      Strict-Transport-Security: max-age=63072000
+      X-Content-Type-Options: nosniff
+      Referrer-Policy: strict-origin-when-cross-origin
+      Permissions-Policy: camera=(), microphone=(), geolocation=()
+      X-Frame-Options: SAMEORIGIN
+  -->
+  <title>Stomatološka ordinacija Sivić | Stomatolog Gradačac</title>
+  <meta name="description" content="Stomatološka ordinacija Sivić u Gradačcu, VI bataljona. Opšta stomatologija, pregledi i konsultacije. Pozovite 061 860 460 za termin." />
+  <meta name="keywords" content="stomatolog Gradačac, zubar Gradačac, stomatološka ordinacija Gradačac, Sivić" />
+  <meta name="theme-color" content="#0e9aa7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1a1f" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bs_BA" />
+  <meta property="og:title" content="Stomatološka ordinacija Sivić, Gradačac" />
+  <meta property="og:description" content="Topao i profesionalan pristup. Pozovite 061 860 460 za termin." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e9aa7'/%3E%3Cpath d='M20 14c-6 0-9 5-9 11 0 7 3 10 4 17 1 6 2 10 5 10s4-5 5-10c1-4 3-6 7-6s6 2 7 6c1 5 2 10 5 10s4-4 5-10c1-7 4-10 4-17 0-6-3-11-9-11-5 0-7 3-12 3s-7-3-12-3z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Stomatološka ordinacija Sivić",
+    "telephone": "+38761860460",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "VI bataljona",
+      "addressLocality": "Gradačac",
+      "postalCode": "76250",
+      "addressCountry": "BA"
+    }
+  }
+  </script>
+</head>
+<body class="font-sans antialiased pb-24 md:pb-0">
+  <a href="#sadrzaj" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-on-primary">Preskoči na sadržaj</a>
+
+  <!-- ===== Zaglavlje ===== -->
+  <header class="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur-md">
+    <div class="mx-auto flex h-16 w-full max-w-[1080px] items-center justify-between gap-3 px-4 sm:px-5">
+      <a class="brand flex min-w-0 items-center gap-2.5 font-bold text-ink transition-colors" href="#pocetak" aria-label="Stomatološka ordinacija Sivić, početak">
+        <svg class="flex-none" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="var(--primary)" />
+          <path d="M20 14c-6 0-9 5-9 11 0 7 3 10 4 17 1 6 2 10 5 10s4-5 5-10c1-4 3-6 7-6s6 2 7 6c1 5 2 10 5 10s4-4 5-10c1-7 4-10 4-17 0-6-3-11-9-11-5 0-7 3-12 3s-7-3-12-3z" fill="var(--on-primary)" />
+        </svg>
+        <span class="truncate text-[0.95rem]">Ordinacija Sivić</span>
+      </a>
+
+      <nav class="hidden lg:block" aria-label="Glavna navigacija">
+        <ul class="flex gap-6 text-[0.9rem]">
+          <li><a class="nav-link" href="#o-nama">O nama</a></li>
+          <li><a class="nav-link" href="#cjenovnik">Cjenovnik</a></li>
+          <li><a class="nav-link" href="#recenzije">Recenzije</a></li>
+          <li><a class="nav-link" href="#zakazivanje">Zakazivanje</a></li>
+          <li><a class="nav-link" href="#lokacija">Lokacija</a></li>
+        </ul>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Promijeni svijetli/tamni režim">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn lg:hidden" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Otvori meni">
+          <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobilni meni -->
+    <nav id="mobileMenu" class="hidden border-t border-line bg-bg lg:hidden" aria-label="Mobilna navigacija">
+      <ul class="mx-auto flex w-full max-w-[1080px] flex-col px-4 py-2 sm:px-5">
+        <li><a class="flex min-h-12 items-center rounded-xl px-3 font-semibold text-ink transition-colors hover:bg-primary-soft hover:text-primary" href="#o-nama">O nama</a></li>
+        <li><a class="flex min-h-12 items-center rounded-xl px-3 font-semibold text-ink transition-colors hover:bg-primary-soft hover:text-primary" href="#cjenovnik">Cjenovnik</a></li>
+        <li><a class="flex min-h-12 items-center rounded-xl px-3 font-semibold text-ink transition-colors hover:bg-primary-soft hover:text-primary" href="#recenzije">Recenzije</a></li>
+        <li><a class="flex min-h-12 items-center rounded-xl px-3 font-semibold text-ink transition-colors hover:bg-primary-soft hover:text-primary" href="#zakazivanje">Zakazivanje</a></li>
+        <li><a class="flex min-h-12 items-center rounded-xl px-3 font-semibold text-ink transition-colors hover:bg-primary-soft hover:text-primary" href="#lokacija">Lokacija</a></li>
+        <li class="pb-2 pt-2"><a class="btn btn-primary w-full" href="tel:+38761860460">Pozovi 061 860 460</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="sadrzaj">
+    <!-- ===== Hero ===== -->
+    <section id="pocetak" class="pb-12 pt-8 sm:pb-16 sm:pt-12" aria-labelledby="hero-title">
+      <div class="mx-auto grid w-full max-w-[1080px] items-center gap-8 px-4 sm:px-5 md:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p class="mb-5 inline-block rounded-full bg-primary-soft px-4 py-2 text-[0.85rem] italic text-ink sm:text-[0.92rem]">&bdquo;Zdrav osmijeh počinje redovnim pregledom.&ldquo;</p>
+          <h1 id="hero-title" class="mb-4 text-[2rem] font-bold sm:text-5xl lg:text-[3.3rem]">Brinemo o vašem osmijehu, mirno i pažljivo
+            <span class="mt-2.5 block text-xl font-semibold text-primary sm:text-2xl lg:text-[1.8rem]">Stomatološka ordinacija Sivić, Gradačac</span>
+          </h1>
+          <p class="max-w-[62ch] text-[1.05rem] text-muted">Opšta stomatologija u ugodnom okruženju. Termin dogovarate jednostavno, jednim pozivom.</p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a class="btn btn-primary w-full sm:w-auto" href="tel:+38761860460">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+              Pozovi odmah
+            </a>
+            <a class="btn btn-ghost w-full sm:w-auto" href="#cjenovnik">Cjenovnik usluga</a>
+          </div>
+        </div>
+        <img class="block aspect-[4/3] h-auto w-full rounded-3xl border border-line object-cover object-[30%_center] shadow-[0_20px_50px_-24px_rgba(8,60,66,.45)]"
+          src="./img/ordinacija.jpg" width="1200" height="896"
+          alt="Stomatologinja s osmijehom razgovara s djevojčicom u stomatološkoj stolici u ordinaciji Sivić"
+          fetchpriority="high" decoding="async">
+      </div>
+    </section>
+
+    <!-- ===== O nama ===== -->
+    <section id="o-nama" class="bg-surface py-12 sm:py-16" aria-labelledby="o-nama-title">
+      <div class="mx-auto grid w-full max-w-[1080px] gap-6 px-4 sm:px-5 md:grid-cols-[1fr_1.4fr] md:items-center">
+        <div>
+          <p class="mb-2 text-[0.78rem] font-bold uppercase tracking-widest text-primary">O nama</p>
+          <h2 id="o-nama-title" class="mb-4 text-[1.6rem] font-bold sm:text-[2.1rem]">Pristup koji ulijeva povjerenje</h2>
+          <p class="max-w-[62ch] text-[1.05rem] text-muted">U ordinaciji dr. Sivića svakom pacijentu posvećujemo vrijeme i pažnju. Trudimo se da se osjećate opušteno, da razumijete svaki korak i da zajedno odaberemo ono što je za vas najprikladnije.</p>
+        </div>
+        <ul class="grid gap-3">
+          <li class="card flex items-start gap-3 rounded-2xl border border-line bg-bg px-4 py-3.5">
+            <svg class="mt-1 flex-none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Jasna objašnjenja</strong> prije svakog zahvata</span>
+          </li>
+          <li class="card flex items-start gap-3 rounded-2xl border border-line bg-bg px-4 py-3.5">
+            <svg class="mt-1 flex-none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Ljubazan i smiren</strong> odnos prema pacijentima</span>
+          </li>
+          <li class="card flex items-start gap-3 rounded-2xl border border-line bg-bg px-4 py-3.5">
+            <svg class="mt-1 flex-none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <span><strong>Termini po dogovoru</strong>, uz što manje čekanja</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Cjenovnik usluga: opšta stomatologija =====
+         VAŽNO: cijene nisu izmišljene. Zamijenite "Na upit" stvarnim iznosima (npr. "40 KM") kada ih potvrdite. -->
+    <section id="cjenovnik" class="py-12 sm:py-16" aria-labelledby="cjenovnik-title">
+      <div class="mx-auto w-full max-w-[1080px] px-4 sm:px-5">
+        <p class="mb-2 text-[0.78rem] font-bold uppercase tracking-widest text-primary">Cjenovnik</p>
+        <h2 id="cjenovnik-title" class="mb-4 text-[1.6rem] font-bold sm:text-[2.1rem]">Cjenovnik usluga za opštu stomatologiju</h2>
+        <p class="max-w-[62ch] text-[1.05rem] text-muted">Pregled usluga opšte stomatologije. Tačna cijena zavisi od stanja zuba i dogovara se nakon pregleda.</p>
+
+        <div class="mt-7 overflow-hidden rounded-2xl border border-line bg-bg shadow-[var(--shadow)]">
+          <table class="w-full border-collapse text-left">
+            <caption class="border-b border-line px-4 py-4 text-left font-bold sm:px-5">Opšta stomatologija</caption>
+            <thead class="bg-surface text-[0.78rem] uppercase tracking-wider text-muted">
+              <tr>
+                <th scope="col" class="border-b border-line px-4 py-3 font-semibold sm:px-5">Usluga</th>
+                <th scope="col" class="border-b border-line px-4 py-3 text-right font-semibold sm:px-5">Cijena</th>
+              </tr>
+            </thead>
+            <tbody class="[&>tr:last-child>*]:border-b-0">
+              <tr class="price-row">
+                <th scope="row" class="border-b border-line px-4 py-3.5 align-top font-semibold sm:px-5">Stomatološki pregled i konsultacije<span class="block text-[0.85rem] font-normal text-muted">Pregled zuba i desni, savjet o daljem liječenju</span></th>
+                <td class="whitespace-nowrap border-b border-line px-4 py-3.5 text-right align-top font-bold text-primary sm:px-5">Na upit</td>
+              </tr>
+              <tr class="price-row">
+                <th scope="row" class="border-b border-line px-4 py-3.5 align-top font-semibold sm:px-5">Kompozitni (bijeli) ispun<span class="block text-[0.85rem] font-normal text-muted">Popravka zuba zahvaćenog karijesom</span></th>
+                <td class="whitespace-nowrap border-b border-line px-4 py-3.5 text-right align-top font-bold text-primary sm:px-5">Na upit</td>
+              </tr>
+              <tr class="price-row">
+                <th scope="row" class="border-b border-line px-4 py-3.5 align-top font-semibold sm:px-5">Liječenje korijenskog kanala<span class="block text-[0.85rem] font-normal text-muted">Cijena zavisi od broja kanala</span></th>
+                <td class="whitespace-nowrap border-b border-line px-4 py-3.5 text-right align-top font-bold text-primary sm:px-5">Na upit</td>
+              </tr>
+              <tr class="price-row">
+                <th scope="row" class="border-b border-line px-4 py-3.5 align-top font-semibold sm:px-5">Vađenje zuba<span class="block text-[0.85rem] font-normal text-muted">Uz lokalnu anesteziju</span></th>
+                <td class="whitespace-nowrap border-b border-line px-4 py-3.5 text-right align-top font-bold text-primary sm:px-5">Na upit</td>
+              </tr>
+              <tr class="price-row">
+                <th scope="row" class="border-b border-line px-4 py-3.5 align-top font-semibold sm:px-5">Uklanjanje zubnog kamenca<span class="block text-[0.85rem] font-normal text-muted">Čišćenje i poliranje zuba</span></th>
+                <td class="whitespace-nowrap border-b border-line px-4 py-3.5 text-right align-top font-bold text-primary sm:px-5">Na upit</td>
+              </tr>
+              <tr class="price-row">
+                <th scope="row" class="border-b border-line px-4 py-3.5 align-top font-semibold sm:px-5">Fluoridacija zuba<span class="block text-[0.85rem] font-normal text-muted">Zaštitni premaz za jačanje gleđi</span></th>
+                <td class="whitespace-nowrap border-b border-line px-4 py-3.5 text-right align-top font-bold text-primary sm:px-5">Na upit</td>
+              </tr>
+              <tr class="price-row">
+                <th scope="row" class="border-b border-line px-4 py-3.5 align-top font-semibold sm:px-5">Privremeni ispun<span class="block text-[0.85rem] font-normal text-muted">Privremena zaštita zuba do sljedećeg termina</span></th>
+                <td class="whitespace-nowrap border-b border-line px-4 py-3.5 text-right align-top font-bold text-primary sm:px-5">Na upit</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4 text-[0.9rem] text-muted">Za informacije o cijenama pozovite <a class="link" href="tel:+38761860460">061 860 460</a>. Konačna cijena se uvijek dogovara s doktorom prije zahvata.</p>
+      </div>
+    </section>
+
+    <!-- ===== Recenzije (samo prave Google recenzije, prevedene) ===== -->
+    <section id="recenzije" class="bg-surface py-12 sm:py-16" aria-labelledby="recenzije-title">
+      <div class="mx-auto w-full max-w-[1080px] px-4 sm:px-5">
+        <p class="mb-2 text-[0.78rem] font-bold uppercase tracking-widest text-primary">Recenzije</p>
+        <h2 id="recenzije-title" class="mb-4 text-[1.6rem] font-bold sm:text-[2.1rem]">Šta kažu naši pacijenti</h2>
+        <div class="mb-6 flex flex-wrap items-center gap-x-3.5 gap-y-1">
+          <strong class="text-[2.4rem] leading-none">5.0</strong>
+          <span class="text-[1.05rem] text-muted">ocjena na osnovu Google recenzija</span>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2">
+          <blockquote class="card m-0 rounded-2xl border border-line bg-bg p-5 sm:p-6">
+            <p class="mb-3 text-[1.05rem]">&bdquo;Danas sam bio kod njih. Odlična usluga, nisam uopšte čekao. Dr. Sivić je bio ljubazan i profesionalan cijelo vrijeme.&ldquo;</p>
+            <footer class="font-semibold text-muted">Edin, Google recenzija</footer>
+          </blockquote>
+          <blockquote class="card m-0 rounded-2xl border border-line bg-bg p-5 sm:p-6">
+            <p class="mb-3 text-[1.05rem]">&bdquo;Veoma profesionalno i ljubazno mjesto. Odlična usluga.&ldquo;</p>
+            <footer class="font-semibold text-muted">Merima J., Google recenzija</footer>
+          </blockquote>
+        </div>
+        <p class="mt-6">
+          <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Stomatolo%C5%A1ka+ordinacija+Sivi%C4%87+Grada%C4%8Dac" target="_blank" rel="noopener noreferrer">Pogledaj sve recenzije na Google Maps<span class="sr-only"> (otvara se u novom prozoru)</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== Kako zakazati pregled ===== -->
+    <section id="zakazivanje" class="py-12 sm:py-16" aria-labelledby="zakazivanje-title">
+      <div class="mx-auto w-full max-w-[1080px] px-4 sm:px-5">
+        <p class="mb-2 text-[0.78rem] font-bold uppercase tracking-widest text-primary">Zakazivanje</p>
+        <h2 id="zakazivanje-title" class="mb-4 text-[1.6rem] font-bold sm:text-[2.1rem]">Kako zakazati pregled</h2>
+        <ol class="steps mt-6 grid gap-3.5 sm:grid-cols-3">
+          <li class="card rounded-2xl border border-line bg-bg p-5"><strong>Pozovite</strong><br /><a class="link" href="tel:+38761860460">061 860 460</a></li>
+          <li class="card rounded-2xl border border-line bg-bg p-5"><strong>Dogovorite termin</strong><br />koji vam odgovara</li>
+          <li class="card rounded-2xl border border-line bg-bg p-5"><strong>Dođite u ordinaciju</strong><br />VI bataljona, Gradačac</li>
+        </ol>
+
+        <div class="mt-10 max-w-[760px]">
+          <h3 class="mb-4 text-xl font-bold">Česta pitanja</h3>
+          <details class="faq mb-3 rounded-2xl border border-line bg-bg px-4 sm:px-5">
+            <summary class="cursor-pointer py-3.5 font-semibold">Moram li se najaviti?</summary>
+            <p class="mb-4 text-muted">Preporučujemo da termin dogovorite telefonom na 061 860 460, kako bismo vam posvetili dovoljno vremena.</p>
+          </details>
+          <details class="faq mb-3 rounded-2xl border border-line bg-bg px-4 sm:px-5">
+            <summary class="cursor-pointer py-3.5 font-semibold">Kako da stignem?</summary>
+            <p class="mb-4 text-muted">Ordinacija se nalazi u ulici VI bataljona u Gradačcu (Plus kod: VCQ6+FJ Gradačac). Najlakše je koristiti dugme &bdquo;Otvori navigaciju&ldquo; u odjeljku Lokacija.</p>
+          </details>
+          <details class="faq mb-3 rounded-2xl border border-line bg-bg px-4 sm:px-5">
+            <summary class="cursor-pointer py-3.5 font-semibold">Šta ponijeti na prvi pregled?</summary>
+            <p class="mb-4 text-muted">Ličnu kartu ili zdravstvenu knjižicu, spisak lijekova koje uzimate i ranije snimke ili nalaze, ako ih imate.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Lokacija i mapa ===== -->
+    <section id="lokacija" class="bg-surface py-12 sm:py-16" aria-labelledby="lokacija-title">
+      <div class="mx-auto w-full max-w-[1080px] px-4 sm:px-5">
+        <p class="mb-2 text-[0.78rem] font-bold uppercase tracking-widest text-primary">Lokacija</p>
+        <h2 id="lokacija-title" class="mb-4 text-[1.6rem] font-bold sm:text-[2.1rem]">Gdje se nalazimo</h2>
+        <a class="btn btn-primary w-full sm:w-auto" href="https://www.google.com/maps/dir/?api=1&amp;destination=Stomatolo%C5%A1ka+ordinacija+Sivi%C4%87%2C+VI+bataljona%2C+76250+Grada%C4%8Dac" target="_blank" rel="noopener noreferrer">
+          Otvori navigaciju<span class="sr-only"> (otvara se u novom prozoru)</span>
+        </a>
+        <a class="map-box relative mt-6 block aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-surface sm:aspect-[16/10]" href="https://www.google.com/maps/search/?api=1&amp;query=Stomatolo%C5%A1ka+ordinacija+Sivi%C4%87%2C+VI+bataljona%2C+76250+Grada%C4%8Dac" target="_blank" rel="noopener noreferrer" aria-label="Mapa: Stomatološka ordinacija Sivić, VI bataljona, Gradačac. Otvori na Google Maps (novi prozor)">
+          <div class="map-tiles" aria-hidden="true">
+            <img src="./img/map/t00.png" alt=""><img src="./img/map/t01.png" alt=""><img src="./img/map/t02.png" alt=""><img src="./img/map/t03.png" alt=""><img src="./img/map/t04.png" alt="">
+            <img src="./img/map/t10.png" alt=""><img src="./img/map/t11.png" alt=""><img src="./img/map/t12.png" alt=""><img src="./img/map/t13.png" alt=""><img src="./img/map/t14.png" alt="">
+            <img src="./img/map/t20.png" alt=""><img src="./img/map/t21.png" alt=""><img src="./img/map/t22.png" alt=""><img src="./img/map/t23.png" alt=""><img src="./img/map/t24.png" alt="">
+          </div>
+          <span class="map-pin" aria-hidden="true"></span>
+          <span class="map-chip left-1/2 top-[calc(50%+8px)] -translate-x-1/2 whitespace-nowrap px-2.5 py-1.5 text-[0.75rem] font-semibold sm:text-[0.85rem]" aria-hidden="true">Ordinacija Sivić &middot; VI bataljona</span>
+          <span class="map-chip map-open right-2.5 top-2.5 px-2.5 py-1.5 text-[0.75rem] font-semibold sm:right-3 sm:top-3 sm:px-3 sm:py-2 sm:text-[0.85rem]" aria-hidden="true">Otvori na Google Maps</span>
+          <span class="map-chip bottom-1.5 right-1.5 rounded px-1.5 py-0.5 text-[0.68rem]" aria-hidden="true">&copy; OpenStreetMap</span>
+        </a>
+        <div class="mt-5 grid gap-3.5 sm:grid-cols-3">
+          <div class="card rounded-2xl border border-line bg-bg p-4 sm:p-5">
+            <h3 class="mb-1.5 text-[0.8rem] font-bold uppercase tracking-wider text-muted">Adresa</h3>
+            <p class="font-semibold">VI bataljona, Gradačac 76250</p>
+            <p class="text-[0.9rem] text-muted">Plus kod: VCQ6+FJ Gradačac</p>
+          </div>
+          <div class="card rounded-2xl border border-line bg-bg p-4 sm:p-5">
+            <h3 class="mb-1.5 text-[0.8rem] font-bold uppercase tracking-wider text-muted">Telefon</h3>
+            <p class="font-semibold"><a class="link" href="tel:+38761860460">061 860 460</a></p>
+          </div>
+          <div class="card rounded-2xl border border-line bg-bg p-4 sm:p-5">
+            <h3 class="mb-1.5 text-[0.8rem] font-bold uppercase tracking-wider text-muted">Radno vrijeme</h3>
+            <p class="font-semibold">Pozovite za termin</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="border-t border-line py-8 text-[0.9rem] text-muted">
+    <div class="mx-auto flex w-full max-w-[1080px] flex-col gap-4 px-4 sm:px-5 md:flex-row md:items-center md:justify-between">
+      <p>&copy; <span id="year"></span> Stomatološka ordinacija Sivić <span class="hidden sm:inline">&middot;</span><br class="sm:hidden" /> <a class="link" href="tel:+38761860460">061 860 460</a> &middot; VI bataljona, Gradačac</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2">
+        <button type="button" class="link cursor-pointer transition-transform active:scale-95" data-open="privacy">Politika privatnosti</button>
+        <button type="button" class="link cursor-pointer transition-transform active:scale-95" data-open="licenses">Licence i zasluge</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fiksno dugme na mobitelu -->
+  <a class="btn btn-primary fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 shadow-[0_10px_30px_rgba(0,0,0,.18)] md:hidden" href="tel:+38761860460" aria-label="Pozovi ordinaciju 061 860 460">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    Pozovi 061 860 460
+  </a>
+
+  <!-- ===== Politika privatnosti ===== -->
+  <dialog id="privacy" class="m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-[680px] rounded-2xl border border-line bg-bg p-0 text-ink" aria-labelledby="privacy-title">
+    <div class="sticky top-0 flex items-center justify-between gap-3 border-b border-line bg-bg px-4 py-3.5 sm:px-5">
+      <h2 id="privacy-title" class="text-xl font-bold">Politika privatnosti</h2>
+      <button type="button" class="icon-btn close text-2xl" data-close aria-label="Zatvori">&times;</button>
+    </div>
+    <div class="px-4 pb-5 pt-1 text-[0.95rem] sm:px-5 [&_h3]:mb-1.5 [&_h3]:mt-4 [&_h3]:font-bold [&_p]:mb-2">
+      <h3>Koje podatke prikupljamo</h3>
+      <p>Ova stranica ne prikuplja lične podatke i nema formular za upit. Termini se dogovaraju isključivo telefonom.</p>
+      <h3>Kolačići i mapa</h3>
+      <p>Stranica ne koristi analitiku niti kolačiće za praćenje. Mapa je statična slika na samoj stranici i ne postavlja kolačiće. Tek kada kliknete na mapu ili &bdquo;Otvori navigaciju&ldquo;, otvara se Google Maps, na koji se primjenjuje Googleova politika privatnosti.</p>
+      <h3>Brisanje podataka</h3>
+      <p>Ako ste nam poslali poruku ili SMS, možete zatražiti brisanje svojih podataka pozivom na <a class="link" href="tel:+38761860460">061 860 460</a>.</p>
+      <p class="mt-4 rounded-xl bg-primary-soft px-3.5 py-3"><strong>Napomena:</strong> ovaj tekst je informativan i treba ga pregledati pravnik prije objave.</p>
+    </div>
+  </dialog>
+
+  <!-- ===== Licence i zasluge ===== -->
+  <dialog id="licenses" class="m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-[680px] rounded-2xl border border-line bg-bg p-0 text-ink" aria-labelledby="licenses-title">
+    <div class="sticky top-0 flex items-center justify-between gap-3 border-b border-line bg-bg px-4 py-3.5 sm:px-5">
+      <h2 id="licenses-title" class="text-xl font-bold">Licence i zasluge</h2>
+      <button type="button" class="icon-btn close text-2xl" data-close aria-label="Zatvori">&times;</button>
+    </div>
+    <div class="px-4 pb-5 pt-1 text-[0.95rem] sm:px-5 [&_h3]:mb-1.5 [&_h3]:mt-4 [&_h3]:font-bold [&_p]:mb-2">
+      <h3>Fotografija i ikone</h3>
+      <p>Fotografija na početku stranice je ilustrativna i izrađena uz pomoć umjetne inteligencije; osobe na njoj nisu stvarni pacijenti ni osoblje. Ikone su originalne, nacrtane direktno u SVG kodu za ovu stranicu.</p>
+      <h3>Fontovi</h3>
+      <p>Koriste se sistemski fontovi uređaja. Nisu učitani vanjski fontovi.</p>
+      <h3>Biblioteke</h3>
+      <p>Stilovi su izrađeni pomoću Tailwind CSS (MIT licenca, &copy; Tailwind Labs) i nalaze se u lokalnom fajlu na ovoj stranici. Ne učitavaju se vanjske JavaScript ili CSS biblioteke.</p>
+      <h3>Recenzije</h3>
+      <p>Recenzije su preuzete s Google Maps (Google recenzije) i prevedene na bosanski. Autorska prava pripadaju njihovim autorima.</p>
+      <h3>Mapa</h3>
+      <p>Podaci mape: &copy; OpenStreetMap saradnici (ODbL). Navigacija: &copy; Google, prema uslovima korištenja Google Maps.</p>
+      <h3>Tekst</h3>
+      <p>Sav ostali tekst je originalan, napisan za Stomatološku ordinaciju Sivić.</p>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      document.getElementById('year').textContent = String(new Date().getFullYear());
+
+      var root = document.documentElement;
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        var current = root.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+      });
+
+      var menuBtn = document.getElementById('menuToggle');
+      var menu = document.getElementById('mobileMenu');
+      function setMenu(open) {
+        menu.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.setAttribute('aria-label', open ? 'Zatvori meni' : 'Otvori meni');
+        menuBtn.querySelector('.icon-open').classList.toggle('hidden', open);
+        menuBtn.querySelector('.icon-close').classList.toggle('hidden', !open);
+      }
+      menuBtn.addEventListener('click', function () {
+        setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
+      });
+      menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenu(false); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); menuBtn.focus(); }
+      });
+      window.matchMedia('(min-width: 64rem)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+
+      document.querySelectorAll('[data-open]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var d = document.getElementById(btn.getAttribute('data-open'));
+          if (d && typeof d.showModal === 'function') d.showModal();
+        });
+      });
+      document.querySelectorAll('dialog').forEach(function (d) {
+        d.querySelector('[data-close]').addEventListener('click', function () { d.close(); });
+        d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+      });
+    })();
+  </script>
+</body>
+</html>
